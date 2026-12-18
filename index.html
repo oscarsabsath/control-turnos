@@ -397,6 +397,123 @@
       border: 1.5px solid #86efac;
     }
 
+    /* Categorización de Roles en Directorio */
+    .role-checkbox-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .role-checkbox-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 9999px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #475569;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.14s ease;
+    }
+
+    .role-checkbox-pill:hover {
+      border-color: #94a3b8;
+      background: #f1f5f9;
+    }
+
+    .role-checkbox-pill input[type="checkbox"] {
+      width: 14px;
+      height: 14px;
+      margin: 0;
+      cursor: pointer;
+      accent-color: #203f5d;
+    }
+
+    .role-checkbox-pill.is-checked {
+      background: #eff6ff;
+      border-color: #2563eb;
+      color: #1e40af;
+      box-shadow: 0 1px 2px rgba(37, 99, 235, 0.15);
+    }
+
+    .dir-role-pills-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .dir-role-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 9999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .dir-role-pill:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .dir-role-pill.active {
+      background: #082142;
+      color: #ffffff;
+      border-color: #082142;
+    }
+
+    .dir-role-pill .pill-count {
+      background: rgba(15, 23, 42, 0.08);
+      color: inherit;
+      padding: 0 5px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+    }
+
+    .dir-role-pill.active .pill-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #f6c84c;
+    }
+
+    .colab-roles-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .colab-role-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .colab-role-none {
+      background: #f1f5f9;
+      color: #64748b;
+      border: 1px dashed #cbd5e1;
+      font-style: italic;
+      font-weight: 600;
+    }
+
     .badge-day {
       display: inline-block;
       padding: 3px 8px;
@@ -2113,8 +2230,22 @@
               <input type="tel" id="colabPhone" class="form-control" placeholder="+34 600 000 000">
             </div>
 
+            <div class="form-group">
+              <label style="margin-bottom: 2px;">Roles / Ministerios en el Directorio (Opcional)</label>
+              <div class="hint" style="margin-bottom: 4px;">Marca uno o varios roles para categorizar a este hermano(a):</div>
+              <div id="colabRolesContainer" class="role-checkbox-grid">
+                <label class="role-checkbox-pill" data-role="anciano"><input type="checkbox" name="colabRole" value="anciano" onchange="syncRolePillStyles('colabRolesContainer')"> Anciano de Turno</label>
+                <label class="role-checkbox-pill" data-role="predicaciones"><input type="checkbox" name="colabRole" value="predicaciones" onchange="syncRolePillStyles('colabRolesContainer')"> Predicación</label>
+                <label class="role-checkbox-pill" data-role="alabanza"><input type="checkbox" name="colabRole" value="alabanza" onchange="syncRolePillStyles('colabRolesContainer')"> Alabanza</label>
+                <label class="role-checkbox-pill" data-role="especial"><input type="checkbox" name="colabRole" value="especial" onchange="syncRolePillStyles('colabRolesContainer')"> Especial</label>
+                <label class="role-checkbox-pill" data-role="diaconisas"><input type="checkbox" name="colabRole" value="diaconisas" onchange="syncRolePillStyles('colabRolesContainer')"> Diaconisas</label>
+                <label class="role-checkbox-pill" data-role="diaconos"><input type="checkbox" name="colabRole" value="diaconos" onchange="syncRolePillStyles('colabRolesContainer')"> Diáconos</label>
+                <label class="role-checkbox-pill" data-role="audiovisual"><input type="checkbox" name="colabRole" value="audiovisual" onchange="syncRolePillStyles('colabRolesContainer')"> Audiovisual</label>
+              </div>
+            </div>
+
             <div style="background: #eff6ff; border: 1px solid #bfdbfe; padding: 9px 12px; border-radius: var(--radius-sm); font-size: 0.78rem; color: #1e40af; margin-bottom: 14px;">
-              <strong>Habilitación universal:</strong> Queda disponible de inmediato para todas las áreas (Predicación, Alabanza, Especial, Diaconisas, Diáconos y Audiovisual).
+              <strong>Categorización flexible:</strong> Los roles sirven para organizar y filtrar el directorio, pero cualquier hermano(a) sigue pudiendo ser asignado a otras áreas cuando se necesite.
             </div>
 
             <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 4px;">
@@ -2127,7 +2258,10 @@
           <div class="card-title">
             <span>Directorio de Hermanos (<span id="colabsCountHeader">0</span>)</span>
             <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-              <button class="btn btn-outline btn-sm" onclick="exportCollaboratorsCSV()" title="Descargar directorio en formato Excel (.csv)">
+              <button class="btn btn-outline btn-sm" onclick="autoCategorizeCollaboratorsFromShifts(true)" title="Asignar roles automáticamente según el historial de turnos ya registrados">
+                ↻ Detectar Roles
+              </button>
+              <button class="btn btn-outline btn-sm" onclick="exportCollaboratorsCSV()" title="Descargar directorio (según el rol filtrado) en formato Excel (.csv)">
                 Descargar Excel
               </button>
               <button class="btn btn-outline btn-sm" onclick="openDeptSummaryModal()" title="Ver y exportar hermanos por tipo de asignación / área">
@@ -2135,12 +2269,31 @@
               </button>
             </div>
           </div>
-          <div class="table-container" style="max-height: 420px; overflow-y: auto;">
+
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 8px;">
+            <input type="text" id="searchColabInput" class="form-control" style="flex: 1; min-width: 160px; font-size: 0.8rem; padding: 6px 10px;" placeholder="Buscar hermano(a) por nombre..." oninput="renderCollaboratorsTable()">
+            <select id="filterColabRole" class="form-control" style="width: auto; min-width: 185px; font-size: 0.8rem; padding: 6px 10px;" onchange="renderCollaboratorsTable()">
+              <option value="ALL">Todos los Roles</option>
+              <option value="anciano">Anciano de Turno</option>
+              <option value="predicaciones">Predicación</option>
+              <option value="alabanza">Alabanza</option>
+              <option value="especial">Especial</option>
+              <option value="diaconisas">Diaconisas</option>
+              <option value="diaconos">Diáconos</option>
+              <option value="diaconado">Diaconado (Diaconisas y Diáconos)</option>
+              <option value="audiovisual">Audiovisual</option>
+              <option value="NONE">Sin rol asignado</option>
+            </select>
+          </div>
+
+          <div id="dirRolePillsBar" class="dir-role-pills-bar"></div>
+
+          <div class="table-container" style="max-height: 460px; overflow-y: auto;">
             <table>
               <thead>
                 <tr>
                   <th>Nombre</th>
-                  <th>Disponibilidad</th>
+                  <th>Roles / Categoría</th>
                   <th>Contacto</th>
                   <th>Acciones</th>
                 </tr>
@@ -2493,8 +2646,22 @@
           <input type="tel" id="editColabPhone" class="form-control" placeholder="+34 600 000 000">
         </div>
 
+        <div class="form-group">
+          <label style="margin-bottom: 2px;">Roles / Ministerios Categorizados</label>
+          <div class="hint" style="margin-bottom: 4px;">Selecciona uno o varios roles en los que sirve este hermano(a):</div>
+          <div id="editColabRolesContainer" class="role-checkbox-grid">
+            <label class="role-checkbox-pill" data-role="anciano"><input type="checkbox" name="editColabRole" value="anciano" onchange="syncRolePillStyles('editColabRolesContainer')"> Anciano de Turno</label>
+            <label class="role-checkbox-pill" data-role="predicaciones"><input type="checkbox" name="editColabRole" value="predicaciones" onchange="syncRolePillStyles('editColabRolesContainer')"> Predicación</label>
+            <label class="role-checkbox-pill" data-role="alabanza"><input type="checkbox" name="editColabRole" value="alabanza" onchange="syncRolePillStyles('editColabRolesContainer')"> Alabanza</label>
+            <label class="role-checkbox-pill" data-role="especial"><input type="checkbox" name="editColabRole" value="especial" onchange="syncRolePillStyles('editColabRolesContainer')"> Especial</label>
+            <label class="role-checkbox-pill" data-role="diaconisas"><input type="checkbox" name="editColabRole" value="diaconisas" onchange="syncRolePillStyles('editColabRolesContainer')"> Diaconisas</label>
+            <label class="role-checkbox-pill" data-role="diaconos"><input type="checkbox" name="editColabRole" value="diaconos" onchange="syncRolePillStyles('editColabRolesContainer')"> Diáconos</label>
+            <label class="role-checkbox-pill" data-role="audiovisual"><input type="checkbox" name="editColabRole" value="audiovisual" onchange="syncRolePillStyles('editColabRolesContainer')"> Audiovisual</label>
+          </div>
+        </div>
+
         <div style="background: #eff6ff; border: 1px solid #bfdbfe; padding: 9px 12px; border-radius: 6px; font-size: 0.78rem; color: #1e40af; margin-bottom: 14px;">
-          Los cambios de nombre y teléfono se reflejarán automáticamente en todos sus turnos asignados.
+          Los cambios de nombre, roles y contacto se guardarán en el directorio y en la nube.
         </div>
 
         <div class="modal-footer">
@@ -3206,7 +3373,7 @@
       { date: '2026-12-18', dayOfWeek: 'Viernes', notes: 'Culto de Recepción', speaker: 'Min Joven' },
       { date: '2026-12-19', dayOfWeek: 'Sábado', notes: 'Énfasis en Salud', speaker: 'Jean Philippe' },
       { date: '2026-12-25', dayOfWeek: 'Viernes', notes: 'Culto de Recepción', speaker: 'Jaime' },
-      { date: '2026-12-26', dayOfWeek: 'Sábado', notes: 'Culto Divino', speaker: 'Min Infantil' }
+      { date: '2026-12-26', dayOfWeek: 'Sábado', notes: 'Culto Min Infantil', speaker: 'Flor Asenjo' }
     ];
 
     function normalizePersonName(str) {
@@ -3339,14 +3506,14 @@
       return { collaborators: safeColabs, shifts: safeShifts };
     }
 
-    if (localStorage.getItem('church_pred_nov_dec_2026_v1') !== 'true') {
+    if (localStorage.getItem('church_pred_nov_dec_2026_v2') !== 'true') {
       const mergedPred = mergePredicacionesNovDec2026(collaborators, shifts);
       collaborators = mergedPred.collaborators;
       shifts = mergedPred.shifts;
       try {
         localStorage.setItem('church_collaborators_v4', JSON.stringify(collaborators));
         localStorage.setItem('church_assignments_v4', JSON.stringify(shifts));
-        localStorage.setItem('church_pred_nov_dec_2026_v1', 'true');
+        localStorage.setItem('church_pred_nov_dec_2026_v2', 'true');
       } catch (e) {}
     }
 
@@ -3380,7 +3547,11 @@
       { id: 'act_2026_12_06', date: '2026-12-06', time: '-', duration: '', department: 'JAE / Pioneros', notes: 'Convivencia JAE y Pioneros' },
       { id: 'act_2026_12_12', date: '2026-12-12', time: '16:00', duration: '', department: 'Administración', notes: '16h Reunión Administrativa / 18h Junta de Iglesia' },
       { id: 'act_2026_12_19', date: '2026-12-19', time: '16:00', duration: '', department: 'Salud / Música', notes: 'Sábado de Salud / Testificación musical fuera de la iglesia' },
-      { id: 'act_2026_12_26', date: '2026-12-26', time: 'Todo el día', duration: '', department: 'Infantil / Clubes', notes: 'Culto Min Infantil / Tarde: Investidura Exploradores y Pioneros' },
+      { id: 'act_2026_12_20', date: '2026-12-20', time: '10:00', duration: '', department: 'Hablastu', notes: 'Clausura del 1er trimestre del Hablastu' },
+      { id: 'act_2026_12_22', date: '2026-12-22', time: '20:00', duration: '', department: 'Familia', notes: 'Estudio del Hogar Cristiano' },
+      { id: 'act_2026_12_23', date: '2026-12-23', time: '20:00', duration: '', department: 'Ministerio de la Mujer', notes: 'Oración Min. Mujer' },
+      { id: 'act_2026_12_24', date: '2026-12-24', time: '16:00', duration: '', department: 'Ministerio Personal', notes: 'Distribución de Libros - Oscar' },
+      { id: 'act_2026_12_26', date: '2026-12-26', time: 'Todo el día', duration: '', department: 'Infantil / Clubes', notes: 'Culto Min. Infantil (Flor Asenjo) / Tarde: Investidura de Exploradores y Pioneros, con Ministerio Infantil y merienda (Estimación conjunta: 150 €)' },
       { id: 'act_2026_12_31', date: '2026-12-31', time: '18:00 - 21:00', duration: '', department: 'Dorcas / Familia / JAE', notes: 'Programa especial despedida de año' }
     ];
 
@@ -3406,13 +3577,13 @@
       'church_quarterly_activities'
     ], quarterlyWasInitialized ? [] : getDemoQuarterlyActivities());
 
-    if (localStorage.getItem('church_nov_dec_2026_v2') !== 'true') {
+    if (localStorage.getItem('church_nov_dec_2026_v3') !== 'true') {
       quarterlyActivities = mergeNovDec2026Activities(quarterlyActivities);
       try {
         localStorage.setItem('church_quarterly_activities_v1', JSON.stringify(quarterlyActivities));
         localStorage.setItem('church_quarterly_activities', JSON.stringify(quarterlyActivities));
         localStorage.setItem('church_quarterly_initialized', 'true');
-        localStorage.setItem('church_nov_dec_2026_v2', 'true');
+        localStorage.setItem('church_nov_dec_2026_v3', 'true');
       } catch (e) {}
     }
 
@@ -3537,20 +3708,20 @@
               try { localStorage.setItem('church_quarterly_activities_v1', JSON.stringify([])); } catch(e){}
               try { localStorage.setItem('church_quarterly_initialized', 'true'); } catch(e){}
             }
-            if (val.predicacionesNovDec2026Version !== 1) {
+            if (val.predicacionesNovDec2026Version !== 2) {
               const mergedPred = mergePredicacionesNovDec2026(collaborators, shifts);
               collaborators = mergedPred.collaborators;
               shifts = mergedPred.shifts;
               try {
                 localStorage.setItem('church_collaborators_v4', JSON.stringify(collaborators));
                 localStorage.setItem('church_assignments_v4', JSON.stringify(shifts));
-                localStorage.setItem('church_pred_nov_dec_2026_v1', 'true');
+                localStorage.setItem('church_pred_nov_dec_2026_v2', 'true');
               } catch(e){}
               if (db) {
                 db.ref('church_turnos').update({
                   collaborators: collaborators,
                   shifts: shifts,
-                  predicacionesNovDec2026Version: 1,
+                  predicacionesNovDec2026Version: 2,
                   updatedAt: Date.now()
                 }).catch(() => {});
               }
@@ -3573,19 +3744,19 @@
                 }).catch(() => {});
               }
             }
-            if (val.novDec2026AgendaVersion !== 2) {
+            if (val.novDec2026AgendaVersion !== 3) {
               quarterlyActivities = mergeNovDec2026Activities(quarterlyActivities);
               try {
                 localStorage.setItem('church_quarterly_activities_v1', JSON.stringify(quarterlyActivities));
                 localStorage.setItem('church_quarterly_activities', JSON.stringify(quarterlyActivities));
                 localStorage.setItem('church_quarterly_initialized', 'true');
-                localStorage.setItem('church_nov_dec_2026_v2', 'true');
+                localStorage.setItem('church_nov_dec_2026_v3', 'true');
               } catch(e){}
               if (db) {
                 db.ref('church_turnos').update({
                   quarterlyActivities: quarterlyActivities,
                   quarterlyActivitiesCleared: false,
-                  novDec2026AgendaVersion: 2,
+                  novDec2026AgendaVersion: 3,
                   updatedAt: Date.now()
                 }).catch(() => {});
               }
@@ -3672,9 +3843,10 @@
         shifts: shifts,
         quarterlyActivities: isQuarterlyEmpty ? null : quarterlyActivities,
         quarterlyActivitiesCleared: isQuarterlyEmpty,
-        novDec2026AgendaVersion: 1,
-        predicacionesNovDec2026Version: 1,
+        novDec2026AgendaVersion: 3,
+        predicacionesNovDec2026Version: 2,
         diaconosNov2026Version: 1,
+        flyerFriTime1920Version: 2,
         flyersData: cleanFlyers,
         updatedAt: Date.now()
       }).catch(err => {
@@ -4151,6 +4323,108 @@
         .replace(/\s+/g, ' ');
     }
 
+    const ROLE_ORDER = ['anciano', 'predicaciones', 'alabanza', 'especial', 'diaconisas', 'diaconos', 'audiovisual'];
+
+    function normalizeRoleKey(deptId) {
+      if (!deptId) return null;
+      if (deptId === 'especial_cd' || deptId === 'especial_es') return 'especial';
+      return DEPARTMENTS[deptId] ? deptId : null;
+    }
+
+    function getCollaboratorRoles(colab) {
+      if (!colab) return [];
+      if (colab.rolesConfigured === true) {
+        const explicit = Array.isArray(colab.roles) ? colab.roles : [];
+        return ROLE_ORDER.filter(r => explicit.includes(r));
+      }
+      if (Array.isArray(colab.roles) && colab.roles.length > 0) {
+        return ROLE_ORDER.filter(r => colab.roles.includes(r));
+      }
+      // Si aún no se han configurado manualmente, inferir automáticamente desde su historial de turnos
+      const inferred = new Set();
+      if (Array.isArray(shifts)) {
+        shifts.forEach(s => {
+          if (s && s.collaboratorId === colab.id) {
+            const norm = normalizeRoleKey(s.departmentId);
+            if (norm) inferred.add(norm);
+          }
+        });
+      }
+      return ROLE_ORDER.filter(r => inferred.has(r));
+    }
+
+    function syncRolePillStyles(containerId) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.querySelectorAll('.role-checkbox-pill').forEach(label => {
+        const input = label.querySelector('input[type="checkbox"]');
+        if (input) {
+          label.classList.toggle('is-checked', input.checked);
+        }
+      });
+    }
+
+    function getSelectedRolesFromContainer(containerId) {
+      const container = document.getElementById(containerId);
+      if (!container) return [];
+      const selected = [];
+      container.querySelectorAll('input[type="checkbox"]:checked').forEach(cb => {
+        if (DEPARTMENTS[cb.value]) selected.push(cb.value);
+      });
+      return ROLE_ORDER.filter(r => selected.includes(r));
+    }
+
+    function setSelectedRolesInContainer(containerId, rolesArr) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const roleSet = new Set(Array.isArray(rolesArr) ? rolesArr : []);
+      container.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.checked = roleSet.has(cb.value);
+      });
+      syncRolePillStyles(containerId);
+    }
+
+    function autoCategorizeCollaboratorsFromShifts(showConfirmToast = true) {
+      if (!ensureAuth(() => autoCategorizeCollaboratorsFromShifts(showConfirmToast))) return;
+      let updatedCount = 0;
+      collaborators.forEach(c => {
+        const fromShifts = new Set();
+        shifts.forEach(s => {
+          if (s && s.collaboratorId === c.id) {
+            const norm = normalizeRoleKey(s.departmentId);
+            if (norm) fromShifts.add(norm);
+          }
+        });
+        const existing = Array.isArray(c.roles) ? c.roles : [];
+        const merged = ROLE_ORDER.filter(r => existing.includes(r) || fromShifts.has(r));
+        const changed = !c.rolesConfigured || merged.length !== existing.length || merged.some((r, idx) => existing[idx] !== r);
+        if (changed) {
+          c.roles = merged;
+          c.rolesConfigured = true;
+          updatedCount++;
+        }
+      });
+      saveData();
+      renderCollaboratorsTable();
+      populateCollaboratorsDropdown(true);
+      if (showConfirmToast) {
+        showToast(
+          updatedCount > 0
+            ? `Roles actualizados automáticamente para ${updatedCount} hermano(s) según su historial de turnos.`
+            : 'Todos los hermanos ya están al día con los roles de su historial de turnos.',
+          'success'
+        );
+      }
+    }
+
+    function setDirectoryRoleFilter(roleKey) {
+      const select = document.getElementById('filterColabRole');
+      if (select) {
+        select.value = roleKey;
+      }
+      renderCollaboratorsTable();
+    }
+
     function handleCreateCollaborator(e) {
       if (e && e.preventDefault) e.preventDefault();
       if (!ensureAuth(() => handleCreateCollaborator(null))) return;
@@ -4161,6 +4435,7 @@
       const name = nameEl.value.trim();
       const email = emailEl ? emailEl.value.trim() : '';
       const phone = phoneEl ? phoneEl.value.trim() : '';
+      const roles = getSelectedRolesFromContainer('colabRolesContainer');
       if (!name) return;
 
       const normName = normalizeName(name);
@@ -4172,12 +4447,20 @@
         return;
       }
 
-      collaborators.push({ id: 'c_' + Date.now(), name, email: email || 'Sin correo', phone: phone || 'Sin teléfono' });
+      collaborators.push({
+        id: 'c_' + Date.now(),
+        name,
+        email: email || 'Sin correo',
+        phone: phone || 'Sin teléfono',
+        roles: roles,
+        rolesConfigured: true
+      });
       saveData();
       const form = document.getElementById('colabForm');
       if (form) form.reset();
+      syncRolePillStyles('colabRolesContainer');
       renderCollaboratorsTable();
-      populateCollaboratorsDropdown();
+      populateCollaboratorsDropdown(true);
       updateStats();
       showToast(`${name} registrado correctamente`, 'success');
     }
@@ -4191,6 +4474,7 @@
       document.getElementById('editColabName').value = colab.name || '';
       document.getElementById('editColabEmail').value = (colab.email && colab.email !== 'Sin correo') ? colab.email : '';
       document.getElementById('editColabPhone').value = (colab.phone && colab.phone !== 'Sin teléfono') ? colab.phone : '';
+      setSelectedRolesInContainer('editColabRolesContainer', getCollaboratorRoles(colab));
       document.getElementById('editCollaboratorModal').classList.add('open');
       setTimeout(() => document.getElementById('editColabName').focus(), 100);
     }
@@ -4209,6 +4493,7 @@
       const name = nameInput.value.trim();
       const email = document.getElementById('editColabEmail').value.trim();
       const phone = document.getElementById('editColabPhone').value.trim();
+      const roles = getSelectedRolesFromContainer('editColabRolesContainer');
 
       if (!id || !name) return;
 
@@ -4227,14 +4512,16 @@
       collaborators[colabIndex].name = name;
       collaborators[colabIndex].email = email || 'Sin correo';
       collaborators[colabIndex].phone = phone || 'Sin teléfono';
+      collaborators[colabIndex].roles = roles;
+      collaborators[colabIndex].rolesConfigured = true;
 
       saveData();
       closeEditCollaboratorModal();
       renderCollaboratorsTable();
       renderCalendar();
       renderShiftsTable();
-      populateCollaboratorsDropdown();
-      showToast(`Datos de ${name} actualizados correctamente`, 'success');
+      populateCollaboratorsDropdown(true);
+      showToast(`Datos y roles de ${name} actualizados correctamente`, 'success');
     }
 
     function deleteCollaborator(id) {
@@ -4249,24 +4536,109 @@
       renderCollaboratorsTable();
       renderCalendar();
       renderShiftsTable();
-      populateCollaboratorsDropdown();
+      populateCollaboratorsDropdown(true);
       updateStats();
       showToast(`Registro eliminado`, 'info');
     }
 
+    function getFilteredCollaborators() {
+      const searchTerm = normalizeName(document.getElementById('searchColabInput')?.value || '');
+      const roleFilter = document.getElementById('filterColabRole')?.value || 'ALL';
+
+      return collaborators.filter(c => {
+        if (searchTerm) {
+          const matchName = normalizeName(c.name).includes(searchTerm);
+          const matchPhone = normalizeName(c.phone).includes(searchTerm);
+          const matchEmail = normalizeName(c.email).includes(searchTerm);
+          if (!matchName && !matchPhone && !matchEmail) return false;
+        }
+        const roles = getCollaboratorRoles(c);
+        if (roleFilter === 'NONE') return roles.length === 0;
+        if (roleFilter === 'diaconado') return roles.includes('diaconisas') || roles.includes('diaconos');
+        if (roleFilter !== 'ALL') return roles.includes(roleFilter);
+        return true;
+      }).sort((a, b) => (a.name || '').localeCompare(b.name || '', 'es'));
+    }
+
+    function renderDirectoryRolePills() {
+      const bar = document.getElementById('dirRolePillsBar');
+      if (!bar) return;
+      const currentFilter = document.getElementById('filterColabRole')?.value || 'ALL';
+
+      const counts = { ALL: collaborators.length, NONE: 0 };
+      ROLE_ORDER.forEach(r => { counts[r] = 0; });
+
+      collaborators.forEach(c => {
+        const roles = getCollaboratorRoles(c);
+        if (roles.length === 0) {
+          counts.NONE++;
+        } else {
+          roles.forEach(r => {
+            if (counts[r] !== undefined) counts[r]++;
+          });
+        }
+      });
+
+      const pills = [
+        { key: 'ALL', label: 'Todos', count: counts.ALL },
+        ...ROLE_ORDER.map(r => ({ key: r, label: DEPARTMENTS[r].name, count: counts[r] })),
+        { key: 'NONE', label: 'Sin rol', count: counts.NONE }
+      ];
+
+      bar.innerHTML = pills.map(p => `
+        <button type="button" class="dir-role-pill ${currentFilter === p.key ? 'active' : ''}" onclick="setDirectoryRoleFilter('${p.key}')">
+          <span>${p.label}</span>
+          <span class="pill-count">${p.count}</span>
+        </button>
+      `).join('');
+    }
+
     function renderCollaboratorsTable() {
       const tbody = document.getElementById('colabsTableBody');
-      document.getElementById('colabsCountHeader').innerText = collaborators.length;
+      if (!tbody) return;
+      renderDirectoryRolePills();
+
+      const filtered = getFilteredCollaborators();
+      const countEl = document.getElementById('colabsCountHeader');
+      if (countEl) {
+        countEl.innerText = filtered.length === collaborators.length
+          ? String(collaborators.length)
+          : `${filtered.length} / ${collaborators.length}`;
+      }
+
       tbody.innerHTML = '';
-      collaborators.forEach(c => {
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="4" style="text-align: center; padding: 20px; color: var(--text-muted); font-style: italic;">
+              No se encontraron hermanos con el filtro seleccionado.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      filtered.forEach(c => {
+        const roles = getCollaboratorRoles(c);
+        const rolesHtml = roles.length > 0
+          ? roles.map(r => {
+              const dept = DEPARTMENTS[r];
+              return `<span class="colab-role-chip ${dept.badgeClass}">${dept.name}</span>`;
+            }).join('')
+          : `<span class="colab-role-chip colab-role-none">Sin rol asignado</span>`;
+
         const row = document.createElement('tr');
         row.innerHTML = `
-          <td><strong>${c.name}</strong></td>
-          <td><span class="badge-area badge-multidisciplinar">Cualquier Área</span></td>
-          <td style="font-size: 0.78rem;">${c.email}<br><span style="color:var(--text-muted);">${c.phone}</span></td>
+          <td><strong>${escapeHtml(c.name)}</strong></td>
+          <td>
+            <div class="colab-roles-list" style="cursor: pointer;" onclick="openEditCollaboratorModal('${c.id}')" title="Clic para editar los roles de este hermano(a)">
+              ${rolesHtml}
+            </div>
+          </td>
+          <td style="font-size: 0.78rem;">${escapeHtml(c.email)}<br><span style="color:var(--text-muted);">${escapeHtml(c.phone)}</span></td>
           <td class="admin-only">
             <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
-              <button class="btn btn-outline btn-sm" onclick="openEditCollaboratorModal('${c.id}')" title="Editar datos del hermano(a)">Editar</button>
+              <button class="btn btn-outline btn-sm" onclick="openEditCollaboratorModal('${c.id}')" title="Editar datos y roles del hermano(a)">Editar</button>
               <button class="btn btn-danger btn-sm" onclick="deleteCollaborator('${c.id}')" title="Eliminar del directorio">Eliminar</button>
             </div>
           </td>
@@ -4275,16 +4647,66 @@
       });
     }
 
-    function populateCollaboratorsDropdown() {
+    function populateCollaboratorsDropdown(preserveSelection = false) {
       const select = document.getElementById('assignCollaborator');
+      if (!select) return;
+      const previousVal = preserveSelection ? select.value : '';
+      const selectedDept = document.getElementById('assignDepartment')?.value || '';
+
       select.innerHTML = '<option value="">-- Seleccionar Hermano(a) --</option>';
-      const sorted = [...collaborators].sort((a, b) => a.name.localeCompare(b.name));
+      const sorted = [...collaborators].sort((a, b) => (a.name || '').localeCompare(b.name || '', 'es'));
+
+      if (selectedDept && DEPARTMENTS[selectedDept]) {
+        const matched = [];
+        const others = [];
+        sorted.forEach(c => {
+          if (getCollaboratorRoles(c).includes(selectedDept)) {
+            matched.push(c);
+          } else {
+            others.push(c);
+          }
+        });
+
+        if (matched.length > 0) {
+          const grpMatch = document.createElement('optgroup');
+          grpMatch.label = `★ Categorizados en ${DEPARTMENTS[selectedDept].name} (${matched.length})`;
+          matched.forEach(c => {
+            const opt = document.createElement('option');
+            opt.value = c.id;
+            opt.innerText = c.name;
+            grpMatch.appendChild(opt);
+          });
+          select.appendChild(grpMatch);
+
+          if (others.length > 0) {
+            const grpOther = document.createElement('optgroup');
+            grpOther.label = `Otros hermanos del directorio (${others.length})`;
+            others.forEach(c => {
+              const opt = document.createElement('option');
+              opt.value = c.id;
+              opt.innerText = c.name;
+              grpOther.appendChild(opt);
+            });
+            select.appendChild(grpOther);
+          }
+
+          if (previousVal && sorted.some(c => c.id === previousVal)) {
+            select.value = previousVal;
+          }
+          return;
+        }
+      }
+
       sorted.forEach(c => {
         const opt = document.createElement('option');
         opt.value = c.id;
         opt.innerText = c.name;
         select.appendChild(opt);
       });
+
+      if (previousVal && sorted.some(c => c.id === previousVal)) {
+        select.value = previousVal;
+      }
     }
 
     function isFridayOrSaturday(dateString) {
@@ -4333,6 +4755,7 @@
           notesInput.value = '';
         }
       }
+      populateCollaboratorsDropdown(true);
       validateShiftDateAndDepartment();
       checkRealtimeConflict();
     }
@@ -4513,6 +4936,7 @@
 
     function resetAssignForm() {
       document.getElementById('assignShiftForm').reset();
+      populateCollaboratorsDropdown(false);
       document.getElementById('conflictAlert').style.display = 'none';
       document.getElementById('btnSubmitShift').disabled = false;
       document.getElementById('dateValidationNotice').innerHTML = 'Seleccione una fecha (Viernes o Sábado).';
@@ -6384,22 +6808,27 @@
     }
 
     function exportCollaboratorsCSV() {
-      if (collaborators.length === 0) {
-        showToast('No hay hermanos en el directorio para exportar.', 'warning');
+      const listToExport = typeof getFilteredCollaborators === 'function'
+        ? getFilteredCollaborators()
+        : collaborators.slice().sort((a, b) => a.name.localeCompare(b.name));
+
+      if (listToExport.length === 0) {
+        showToast('No hay hermanos en el directorio para exportar con el filtro actual.', 'warning');
         return;
       }
 
+      const roleFilter = document.getElementById('filterColabRole')?.value || 'ALL';
       const rows = [];
-      rows.push(['Hermano(a) Responsable', 'Teléfono Contacto', 'Correo Electrónico', 'Total Turnos Asignados', 'Áreas / Asignaciones en que sirve']);
+      rows.push(['Hermano(a) Responsable', 'Roles Categorizados', 'Teléfono Contacto', 'Correo Electrónico', 'Total Turnos Asignados', 'Áreas con Turnos Registrados']);
 
-      const sortedColabs = collaborators.slice().sort((a, b) => a.name.localeCompare(b.name));
-
-      sortedColabs.forEach(c => {
+      listToExport.forEach(c => {
         const colabShifts = shifts.filter(s => s.collaboratorId === c.id);
-        const distinctDepts = [...new Set(colabShifts.map(s => DEPARTMENTS[s.departmentId]?.name || s.departmentId))].join(', ');
+        const rolesNames = getCollaboratorRoles(c).map(r => DEPARTMENTS[r]?.name || r).join(', ');
+        const distinctDepts = [...new Set(colabShifts.map(s => DEPARTMENTS[normalizeRoleKey(s.departmentId) || s.departmentId]?.name || s.departmentId))].join(', ');
 
         rows.push([
           c.name,
+          rolesNames || 'Sin rol asignado',
           c.phone && c.phone !== 'Sin teléfono' ? c.phone : '',
           c.email && c.email !== 'Sin correo' ? c.email : '',
           colabShifts.length,
@@ -6412,16 +6841,22 @@
         return `"${str}"`;
       }).join(';')).join('\r\n');
 
+      const roleLabel = roleFilter === 'ALL'
+        ? 'Completo'
+        : (roleFilter === 'NONE'
+            ? 'Sin_Rol'
+            : getDeptFilterLabel(roleFilter).replace(/[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ]/g, '_'));
+
       const blob = new Blob(['\uFEFF' + csvString], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `Directorio_Hermanos_Colaboradores.csv`;
+      a.download = `Directorio_Hermanos_${roleLabel}.csv`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('Directorio de hermanos descargado para Excel (.csv)', 'success');
+      showToast(`Directorio (${roleFilter === 'ALL' ? 'Todos' : (roleFilter === 'NONE' ? 'Sin rol' : getDeptFilterLabel(roleFilter))}) descargado para Excel (.csv)`, 'success');
     }
 
     // ==============================================================
